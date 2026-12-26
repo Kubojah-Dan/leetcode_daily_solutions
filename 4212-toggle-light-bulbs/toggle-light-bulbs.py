@@ -1,8 +1,11 @@
 class Solution:
     def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
-        freq = {}
-        for bulb in bulbs:
-            freq[bulb] = freq.get(bulb, 0) + 1
+        on = set()
 
-        ans = [k for k, v in freq.items() if v % 2 == 1]
-        return sorted(ans)
+        for bulb in bulbs:
+            if bulb in on:
+                on.remove(bulb)
+            else:
+                on.add(bulb)
+
+        return sorted(on)
